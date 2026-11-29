@@ -9,6 +9,7 @@
 <meta property="og:title" content="السوق العام 🛒 بيع واشترِ في عُمان">
 <meta property="og:description" content="خناجر، فضيات، أحجار كريمة، عملات ونحاسيات. بِع واشترِ مباشرة بدون وسيط.">
 <script src="config.js"></script>
+<script src="i18n.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -494,7 +495,7 @@ function card(a){
   return el('article', { class:'card' },
     el('button', { type:'button', style:'all:unset;cursor:pointer;display:flex;flex-direction:column', 'aria-label':a.title, onclick:() => openAd(a) },
       el('img', { class:'img', src:photoUrl(a.photos[0]), alt:'', loading:'lazy', style:sold ? 'filter:grayscale(1);opacity:.7' : null }),
-      el('div', { class:'body' }, el('div', { class:'price num', text:fmtPrice(a.price) }), el('div', { class:'t', text:a.title }), a.descr ? el('div', { class:'d', text:a.descr }) : null, el('div', { class:'m', text:'📍 ' + a.area + ' · ' + ago(a.created_at) }))),
+      el('div', { class:'body' }, el('div', { class:'price num', text:fmtPrice(a.price) }), el('div', { class:'t', 'data-raw':true, text:a.title }), a.descr ? el('div', { class:'d', 'data-raw':true, text:a.descr }) : null, el('div', { class:'m', text:'📍 ' + a.area + ' · ' + ago(a.created_at) }))),
     el('button', { class:'heart' + (fv ? ' on' : ''), type:'button', 'aria-label':fv ? 'شيل من المفضلة' : 'أضف للمفضلة', 'aria-pressed':String(fv), text:fv ? '♥' : '♡', onclick:() => toggleFav(a) }),
     sold ? el('span', { class:'tag' }, el('span', { class:'pill cop', text:'انباع' })) : null);
 }
@@ -528,10 +529,10 @@ function openAd(a){
     const same = ADS.filter(x => x.id !== a.id && normPhone(x.phone) === p && x.status !== 'sold' && !HIDDEN.has(x.id)).slice(0, 10);
     b.append(el('div', { class:'gal' }, a.photos.map(src => el('img', { src:photoUrl(src), alt:a.title }))),
       a.photos.length > 1 ? el('p', { class:'hint', text:'اسحب للصور الثانية (' + a.photos.length + ' صور)' }) : null,
-      el('div', { class:'bigprice num', text:fmtPrice(a.price) }), el('h3', { text:a.title }),
+      el('div', { class:'bigprice num', text:fmtPrice(a.price) }), el('h3', { 'data-raw':true, text:a.title }),
       el('div', { class:'facts' }, a.status === 'sold' ? el('span', { class:'pill cop', text:'انباع' }) : null, el('span', { class:'pill cop', text:catName(a.cat) }), el('span', { class:'pill palm', text:condName(a.cond) }), el('span', { class:'pill', text:'📍 ' + a.area + '، ' + a.gov }), el('span', { class:'pill', text:'🕒 ' + ago(a.created_at) })),
-      a.descr ? el('p', { class:'desc', text:a.descr }) : null,
-      el('div', { class:'seller' }, el('div', { class:'av', text:(a.seller || '؟').replace(/^(أبو|ابو|ام|أم)\s+/, '')[0] }), el('div', {}, el('div', { text:a.seller || 'البائع' }), el('div', { class:'hint', dir:'ltr', style:'text-align:right', text:'+' + p }))),
+      a.descr ? el('p', { class:'desc', 'data-raw':true, text:a.descr }) : null,
+      el('div', { class:'seller' }, el('div', { class:'av', text:(a.seller || '؟').replace(/^(أبو|ابو|ام|أم)\s+/, '')[0] }), el('div', {}, el('div', a.seller ? { 'data-raw':true, text:a.seller } : { text:'البائع' }), el('div', { class:'hint', dir:'ltr', style:'text-align:start', text:'+' + p }))),
       a.status === 'sold' ? el('p', { class:'hint', text:'هذا الغرض انباع.' }) : el('div', { class:'acts' },
         el('a', { class:'btn', href:'tel:+' + p, text:'📞 اتصال', style:a.email ? null : 'grid-column:1/-1' }),
         el('a', { class:'btn ghost', href:'sms:+' + p + '&body=' + encodeURIComponent(msgFor(a)), text:'✉️ رسالة' }),
@@ -593,6 +594,7 @@ function settingsSheet(){
       row('♡', 'مفضلتي', () => { close(); favSheet(); }, String(FAV.length || '')),
       row('🎨', 'لون التطبيق', () => { close(); sheet((b2, c2) => { let cur = 'purple'; try{ cur = localStorage.getItem('souq-accent') || 'purple'; }catch(e){} const SW = {"purple": ["بنفسجي", "#7b5cff,#4b2fd6"], "blue": ["أزرق", "#4f8cff,#1f55d6"], "teal": ["فيروزي", "#2fc6c0,#118a8a"], "green": ["أخضر", "#3fcf7e,#14864a"], "pink": ["وردي", "#ff6fae,#c42a78"], "red": ["عنّابي", "#e0566a,#9e1c34"]}; const box = el('div', { class:'swr' }, ...Object.entries(SW).map(([k, [n, g]]) => { const i = el('i'); i.style.background = 'linear-gradient(135deg,' + g + ')'; return el('button', { type:'button', class: k === cur ? 'on' : '', onclick:() => { try{ localStorage.setItem('souq-accent', k); }catch(e){} if(k === 'purple') document.documentElement.removeAttribute('data-accent'); else document.documentElement.setAttribute('data-accent', k); c2(); toast('🎨 ' + n); } }, i, n); })); b2.append(el('h3', { text:'🎨 لون التطبيق' }), box, el('button', { class:'btn ghost', type:'button', text:'إغلاق', onclick:c2 })); }); }),
       row('🌓', 'المظهر', () => { const c = ['auto','light','dark']; let t = 'auto'; try{ t = localStorage.getItem('souq-theme') || 'auto'; }catch(e){} t = c[(c.indexOf(t) + 1) % 3]; try{ localStorage.setItem('souq-theme', t); }catch(e){} if(t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t); close(); toast(t === 'auto' ? '🌓 المظهر: تلقائي مع الجوال' : t === 'dark' ? '🌙 الوضع الليلي' : '☀️ الوضع النهاري'); }, (() => { let t = 'auto'; try{ t = localStorage.getItem('souq-theme') || 'auto'; }catch(e){} return t === 'dark' ? 'ليلي' : t === 'light' ? 'نهاري' : 'تلقائي'; })()),
+      row('🌐', 'اللغة · Language', () => { setLang(window.LANG === 'en' ? 'ar' : 'en'); }, window.LANG === 'en' ? 'English' : 'العربية'),
       row('🛡️', 'نصائح الشراء الآمن', () => { close(); tips(); }),
       row('📤', 'شارك السوق العام', () => { close(); $('shareApp').click(); }),
       link('🔒', 'سياسة الخصوصية', 'privacy.html'),
@@ -700,7 +702,7 @@ async function mySheet(){
       const [lbl, cls] = st[a.status] || [a.status, ''];
       const row = el('div', { style:'display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;border-top:1px solid var(--line);padding-top:10px' },
         el('img', { src:photoUrl(a.photos[0]), alt:'', style:'width:64px;height:64px;object-fit:cover;border-radius:10px' }),
-        el('div', { style:'min-width:0' }, el('div', { style:'font-weight:700', text:a.title }), el('div', { class:'hint', text:fmtPrice(a.price) + ' · ' + a.area + ' · ' + ago(a.created_at) + ' ' }, el('span', { class:'pill ' + cls, text:lbl })),
+        el('div', { style:'min-width:0' }, el('div', { style:'font-weight:700', 'data-raw':true, text:a.title }), el('div', { class:'hint', text:fmtPrice(a.price) + ' · ' + a.area + ' · ' + ago(a.created_at) + ' ' }, el('span', { class:'pill ' + cls, text:lbl })),
           el('div', { class:'chips', style:'margin-top:6px' },
             a.status === 'active' ? el('button', { class:'chip', type:'button', text:'✅ انباع', onclick:() => setSt(a, 'sold') }) : null,
             a.status === 'sold' ? el('button', { class:'chip', type:'button', text:'↩️ رجّعه شغّال', onclick:() => setSt(a, 'active') }) : null,
