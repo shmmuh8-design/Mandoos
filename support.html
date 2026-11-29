@@ -22,7 +22,7 @@ a{color:var(--brand)}
 </style>
 </head>
 <body>
-<main>
+<main id="ar">
   <h1>الدعم والمساعدة — السوق العام</h1>
   <p class="muted">السوق العام: بيع وشراء كل شي في سلطنة عُمان · من سالم الجابري، مسقط.</p>
   <section>
@@ -43,11 +43,31 @@ a{color:var(--brand)}
       <li><b>ممنوع:</b> بيع القطع الأثرية المحمية بالقانون، والقطع المسروقة، والمقلّد على إنه أصلي.</li>
     </ul>
   </section>
-  <section lang="en" dir="ltr">
-    <h2>Support (English)</h2>
-    <p>Al Mandoos is a marketplace for heritage and antique items in Oman. Buyers contact sellers directly; we do not process payments. For help, reports or account deletion, email <a href="mailto:design.omani1@gmail.com">design.omani1@gmail.com</a>. We reply within 24 hours.</p>
-  </section>
-  <p class="muted" style="margin-top:20px"><a href="./">← رجوع للمندوس</a> · <a href="privacy.html">الخصوصية والشروط</a></p>
+  <p class="muted" style="margin-top:20px"><a href="./">← رجوع للسوق العام</a> · <a href="privacy.html">الخصوصية والشروط</a></p>
 </main>
+<main id="en" hidden dir="ltr" lang="en" data-title="Al Souq — Support">
+  <h1>Support — Al Souq</h1>
+  <p class="muted">Al Souq: buy and sell anything in the Sultanate of Oman · by Salem Aljabri, Muscat.</p>
+  <section>
+    <h2>Contact us</h2>
+    <ul>
+      <li>Email: <a href="mailto:design.omani1@gmail.com">design.omani1@gmail.com</a></li>
+      <li>We reply to messages and reports within 24 hours.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>FAQ</h2>
+    <ul>
+      <li><b>How do I buy?</b> Open the ad and contact the seller directly by call, message or WhatsApp. Inspect the item yourself before paying.</li>
+      <li><b>How do I sell?</b> Tap “Post for free”, sign up with your name and number, upload photos of the item and set its price.</li>
+      <li><b>Forgot your sign-in code?</b> Email us from your registered number and we’ll help you.</li>
+      <li><b>How do I delete my ad or account?</b> From “My ads” you can mark an item “Sold”, delete it, or delete your whole account.</li>
+      <li><b>Saw a violating ad?</b> Tap “🚩 Report” inside the ad. An ad with 3 reports is hidden automatically until we review it.</li>
+      <li><b>Not allowed:</b> legally protected antiquities, stolen items, and counterfeits sold as genuine.</li>
+    </ul>
+  </section>
+  <p class="muted" style="margin-top:20px"><a href="./">← Back to Al Souq</a> · <a href="privacy.html">Privacy &amp; Terms</a></p>
+</main>
+<script>(function(){var l=null;try{l=localStorage.getItem('souq-lang')}catch(e){}if(l!=='ar'&&l!=='en')l=/^ar/i.test(navigator.language||'ar')?'ar':'en';if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.getElementById('ar').hidden=true;document.getElementById('en').hidden=false;document.title=document.getElementById('en').dataset.title}})();</script>
 </body>
 </html>

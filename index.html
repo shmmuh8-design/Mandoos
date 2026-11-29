@@ -509,11 +509,11 @@ function drawCounts(){ $('favN').textContent = FAV.length || ''; }
 /* ---------- sheets ---------- */
 function sheet(build){ const s = el('div', { class:'scrim' }), b = el('div', { class:'sheet', role:'dialog', 'aria-modal':'true', dir:'rtl' }); const close = () => s.remove(); s.onclick = e => { if(e.target === s) close(); }; const add = b.append.bind(b); b.append = (...k) => add(...k.flat().filter(c => c != null)); build(b, close); s.append(b); $('root').replaceChildren(s); return close; }
 function sure(e, msg, fn){ const b = e.currentTarget; if(!b.dataset.sure){ b.dataset.sure = 1; b.dataset.old = b.textContent; b.textContent = msg; setTimeout(() => { if(b.isConnected){ delete b.dataset.sure; b.textContent = b.dataset.old; } }, 3000); return; } fn(); }
-function msgFor(a){ return 'السلام عليكم، شفت إعلانك في السوق العام: «' + a.title + '» بـ ' + fmtPrice(a.price) + '. هل الغرض للحين متوفر؟'; }
+function msgFor(a){ return window.LANG === 'en' ? 'Hello, I saw your ad on Al Souq: “' + a.title + '” for ' + fmtPrice(a.price).replace(' ر.ع', ' OMR').replace('مجانًا', 'free') + '. Is it still available?' : 'السلام عليكم، شفت إعلانك في السوق العام: «' + a.title + '» بـ ' + fmtPrice(a.price) + '. هل الغرض للحين متوفر؟'; }
 const SITE = /^https?:/.test(location.protocol) ? location.origin + location.pathname : 'https://shmmuh8-design.github.io/Mandoos/';
 function shareAd(a){
   const link = SITE + '?ad=' + a.id;
-  const text = '🗝️ ' + a.title + '\n💰 ' + fmtPrice(a.price) + ' · 📍 ' + a.area + '\nشوف الصور وكلّم البائع في «السوق العام»:';
+  const text = window.LANG === 'en' ? '🗝️ ' + a.title + '\n💰 ' + fmtPrice(a.price).replace(' ر.ع', ' OMR').replace('مجانًا', 'Free') + ' · 📍 ' + ((typeof trCore === 'function' && trCore(a.area)) || a.area) + '\nSee the photos and contact the seller on Al Souq:' : '🗝️ ' + a.title + '\n💰 ' + fmtPrice(a.price) + ' · 📍 ' + a.area + '\nشوف الصور وكلّم البائع في «السوق العام»:';
   shareKit({ title:'شارك الإعلان', text, url:link });
 }
 function sharePrompt(a){
@@ -560,7 +560,7 @@ function offer(a){
       fld('سعرك (ر.ع)', v), fld('ملاحظة', note),
       el('div', { class:'end' }, el('button', { class:'btn ghost', type:'button', text:'رجوع', onclick:() => openAd(a) }), el('button', { class:'btn wa', type:'button', text:'💬 أرسل عرضي', onclick:() => {
         const n = parseFloat(digits(v.value)); if(!(n > 0)) return toast('اكتب سعرك بالأرقام');
-        const msg = 'السلام عليكم، شفت إعلانك في السوق العام: «' + a.title + '» (' + fmtPrice(a.price) + ').\nأعرض عليك ' + fmtPrice(n) + ' إذا يناسبك' + (note.value.trim() ? '.\n' + note.value.trim() : '.') + '\nوشكرًا 🌹';
+        const msg = window.LANG === 'en' ? 'Hello, I saw your ad on Al Souq: “' + a.title + '” (' + fmtPrice(a.price).replace(' ر.ع', ' OMR') + ').\nI’d like to offer ' + fmtPrice(n).replace(' ر.ع', ' OMR') + ' if that works for you' + (note.value.trim() ? '.\n' + note.value.trim() : '.') + '\nThank you 🌹' : 'السلام عليكم، شفت إعلانك في السوق العام: «' + a.title + '» (' + fmtPrice(a.price) + ').\nأعرض عليك ' + fmtPrice(n) + ' إذا يناسبك' + (note.value.trim() ? '.\n' + note.value.trim() : '.') + '\nوشكرًا 🌹';
         location.href = 'https://wa.me/' + p + '?text=' + encodeURIComponent(msg); close(); } })),
       el('p', { class:'hint', text:'السوم بالأدب والذوق، والبائع حر يقبل أو يرفض.' }));
   });

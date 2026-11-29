@@ -9,7 +9,7 @@
   document.documentElement.dir=lang==='en'?'ltr':'rtl';
   window.setLang=l=>{try{localStorage.setItem('souq-lang',l)}catch(e){}location.reload()};
   window.L=(ar,en)=>lang==='en'?en:ar;
-  if(lang==='en'){const st=document.createElement('style');st.textContent='html[dir=ltr] .setlist i:last-child{transform:scaleX(-1)}html[dir=ltr] .shk{direction:ltr}html[dir=ltr] .cat{font-size:.5rem!important;letter-spacing:-.35px;white-space:nowrap;padding-inline:0!important}html[dir=ltr] .sheet,html[dir=ltr] .wrap{text-align:start}';document.head.appendChild(st)}
+  if(lang==='en'){const st=document.createElement('style');st.textContent='html[dir=ltr] .setlist i:last-child,html[dir=ltr] .mandoos.addb button{transform:scaleX(-1)}html[dir=ltr] .shk{direction:ltr}html[dir=ltr] .cat{font-size:.5rem!important;letter-spacing:-.35px;white-space:nowrap;padding-inline:0!important}html[dir=ltr] .sheet,html[dir=ltr] .wrap{text-align:start}';document.head.appendChild(st)}
 })();
 
 const I18N={
@@ -130,7 +130,7 @@ function trText(raw){
 function trNode(n){
   if(n.nodeType===3){const p=n.parentNode;if(p&&p.closest&&p.closest('[data-raw]'))return;const t=trText(n.nodeValue);if(t!=null&&t!==n.nodeValue)n.nodeValue=t;return}
   if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.tagName==='TEXTAREA'||n.hasAttribute('data-raw'))return;
-  if(n.tagName==='INPUT'&&n.type!=='button'&&n.type!=='submit'){const v=n.getAttribute('placeholder');if(v){const t=trText(v);if(t!=null)n.setAttribute('placeholder',t)}return}
+  if(n.tagName==='INPUT'&&n.type!=='button'&&n.type!=='submit'){for(const k of ['placeholder','aria-label']){const v=n.getAttribute(k);if(v){const t=trText(v);if(t!=null)n.setAttribute(k,t)}}return}
   for(const a of ['placeholder','aria-label','title','alt']){const v=n.getAttribute(a);if(v){const t=trText(v);if(t!=null)n.setAttribute(a,t)}}
   if(n.getAttribute('dir')==='rtl')n.setAttribute('dir','ltr');
   for(const c of n.childNodes)trNode(c);

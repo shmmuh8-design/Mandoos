@@ -22,7 +22,7 @@ a{color:var(--brand)}
 </style>
 </head>
 <body>
-<main>
+<main id="ar">
   <h1>الخصوصية والشروط — السوق العام</h1>
   <p class="muted">آخر تحديث: 23 أكتوبر 2026 · السوق العام من سالم الجابري، مسقط، سلطنة عُمان.</p>
   <p>السوق العام تطبيق لبيع وشراء كل شي في سلطنة عُمان (سيارات، عقارات، أجهزة، أثاث، وركن للتراث). نجمع أقل قدر ممكن من البيانات، ولا نبيعها ولا نشاركها مع أي جهة إعلانية.</p>
@@ -61,7 +61,49 @@ a{color:var(--brand)}
     <h2>5. التواصل معنا</h2>
     <p>لأي سؤال أو طلب حذف بيانات: <a href="mailto:design.omani1@gmail.com" dir="ltr">design.omani1@gmail.com</a></p>
   </section>
-  <p class="muted" style="margin-top:20px"><a href="./">← رجوع للمندوس</a></p>
+  <p class="muted" style="margin-top:20px"><a href="./">← رجوع للسوق العام</a></p>
 </main>
+<main id="en" hidden dir="ltr" lang="en" data-title="Al Souq — Privacy & Terms">
+  <h1>Privacy &amp; Terms — Al Souq</h1>
+  <p class="muted">Last updated: November 29, 2026 · Al Souq by Salem Aljabri, Muscat, Sultanate of Oman.</p>
+  <p>Al Souq is an app for buying and selling anything in the Sultanate of Oman (cars, real estate, devices, furniture, and a heritage corner). We collect as little data as possible, and we never sell it or share it with advertisers.</p>
+  <section>
+    <h2>1. If you are a buyer</h2>
+    <ul>
+      <li>You don’t need an account, and we don’t store your name or number.</li>
+      <li>When you tap “Call”, “Message” or “WhatsApp”, your phone contacts the seller directly. We never receive the call or message.</li>
+      <li>Favorites and ads you hide are stored on your phone only.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>2. If you are a seller</h2>
+    <ul>
+      <li>We store: your name, mobile number and your ads (title, price, category, condition, location, description and photos).</li>
+      <li>Shown to buyers: your name, number, ads and their photos.</li>
+      <li>Your sign-in code is stored encrypted — no one can see it, not even the admins.</li>
+      <li>An ad stays up for 60 days. You can mark it “Sold”, edit or delete it any time, and permanently delete your account and all your ads from “My ads”.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>3. Terms of use and reports</h2>
+    <ul>
+      <li>Not allowed: stolen or illegal items, weapons, medicines, endangered animals, fake photos, and any offensive or misleading content.</li>
+      <li>Every ad has a “Report” button that sends the report to us, and a “Hide” button that hides it from your phone right away.</li>
+      <li>We review reports within 24 hours. An ad with 3 reports is hidden automatically until we review it. Violating ads are deleted and the account is suspended.</li>
+      <li>Antiquities protected by Oman’s heritage laws are strictly prohibited, as is selling counterfeits as genuine. Violating ads are deleted and the account is banned.</li>
+      <li>Al Souq only connects people. Sale, payment and handover happen directly between buyer and seller — inspect the item before you pay.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>4. Where data is stored</h2>
+    <p>Data and photos are stored with our service provider Supabase and are used only to run Al Souq. There are no ads and no third-party tracking tools.</p>
+  </section>
+  <section>
+    <h2>5. Contact us</h2>
+    <p>For any question or data deletion request: <a href="mailto:design.omani1@gmail.com">design.omani1@gmail.com</a></p>
+  </section>
+  <p class="muted" style="margin-top:20px"><a href="./">← Back to Al Souq</a></p>
+</main>
+<script>(function(){var l=null;try{l=localStorage.getItem('souq-lang')}catch(e){}if(l!=='ar'&&l!=='en')l=/^ar/i.test(navigator.language||'ar')?'ar':'en';if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.getElementById('ar').hidden=true;document.getElementById('en').hidden=false;document.title=document.getElementById('en').dataset.title}})();</script>
 </body>
 </html>
