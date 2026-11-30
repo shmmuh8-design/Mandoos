@@ -532,6 +532,7 @@ function openAd(a){
       el('div', { class:'bigprice num', text:fmtPrice(a.price) }), el('h3', { 'data-raw':true, text:a.title }),
       el('div', { class:'facts' }, a.status === 'sold' ? el('span', { class:'pill cop', text:'انباع' }) : null, el('span', { class:'pill cop', text:catName(a.cat) }), el('span', { class:'pill palm', text:condName(a.cond) }), el('span', { class:'pill', text:'📍 ' + a.area + '، ' + a.gov }), el('span', { class:'pill', text:'🕒 ' + ago(a.created_at) })),
       a.descr ? el('p', { class:'desc', 'data-raw':true, text:a.descr }) : null,
+      (window.LANG === 'en' && /[\u0600-\u06FF]/.test(a.title + ' ' + (a.descr || ''))) ? el('a', { class:'btn ghost', style:'margin:4px 0 2px', href:'https://translate.google.com/?sl=auto&tl=en&op=translate&text=' + encodeURIComponent(a.title + '\n\n' + (a.descr || '')), target:'_blank', rel:'noopener', text:'🌐 Translate this ad' }) : null,
       el('div', { class:'seller' }, el('div', { class:'av', text:(a.seller || '؟').replace(/^(أبو|ابو|ام|أم)\s+/, '')[0] }), el('div', {}, el('div', a.seller ? { 'data-raw':true, text:a.seller } : { text:'البائع' }), el('div', { class:'hint', dir:'ltr', style:'text-align:start', text:'+' + p }))),
       a.status === 'sold' ? el('p', { class:'hint', text:'هذا الغرض انباع.' }) : el('div', { class:'acts' },
         el('a', { class:'btn', href:'tel:+' + p, text:'📞 اتصال', style:a.email ? null : 'grid-column:1/-1' }),

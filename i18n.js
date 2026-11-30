@@ -136,7 +136,7 @@ function trNode(n){
   for(const c of n.childNodes)trNode(c);
 }
 if(window.LANG==='en'){
-  const run=()=>{trNode(document.body);
+  const run=()=>{const hi=document.querySelector('.hero3 img');if(hi)hi.src='hero-en.jpg';trNode(document.body);
     new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true})};
   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run();
 }
